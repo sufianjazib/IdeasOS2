@@ -31,7 +31,22 @@ def get_bool_secret(key: str, default: bool = False) -> bool:
 
 
 show_admin_controls = get_bool_secret("SHOW_ADMIN_CONTROLS", default=False)
-secret_groq = get_secret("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")
+import os
+import streamlit as st
+
+
+def get_secret(key: str, default: str = "") -> str:
+    try:
+        if key in st.secrets:
+            return str(st.secrets[key]).strip()
+    except Exception:
+        pass
+    return os.getenv(key, default).strip()
+
+
+# Line 34 (after definition, using the secret name—never the raw key)
+secret_groq = get_secret("GROQ_API_KEY")
+
 
 with st.sidebar:
     st.title("🧠 IdeaOS")
