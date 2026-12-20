@@ -31,7 +31,7 @@ def get_bool_secret(key: str, default: bool = False) -> bool:
 
 
 show_admin_controls = get_bool_secret("SHOW_ADMIN_CONTROLS", default=False)
-secret_groq = get_secret("GROQ_API_KEY")
+secret_groq = get_secret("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")
 
 with st.sidebar:
     st.title("🧠 IdeaOS")
