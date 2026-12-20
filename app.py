@@ -92,22 +92,25 @@ DEFAULT_GROQ_MODELS = [
 
 def get_secret(key: str, default: str = "") -> str:
     try:
-        if key in st.secrets:
-            return str(st.secrets[key]).strip()
-    except Exception:
-        pass
-    return os.getenv(key, default).strip()
+       with st.sidebar:
+    st.title("🧠 IdeaOS")
+    st.caption("VC Startup Idea Evaluation Engine")
 
+    demo_mode = st.toggle(
+        "Demo / Offline Mock Mode",
+        value=not bool(secret_groq),
+    )
 
-# ... later in app.py (line 84)
-active_model = get_secret("GROQ_MODEL") or DEFAULT_GROQ_MODELS[0]
-
+    if show_admin_controls:
+        api_key = st.text_input("Groq API Key (free tier)", value=secret_groq, type="password")
+        selected_model = st.selectbox("Model", options=DEFAULT_GROQ_MODELS, index=0)
+        custom_model = st.text_input("Or custom model ID (optional)")
+        active_model = custom_model.strip() or selected_model
+    else:
+        api_key = secret_groq
+        active_model = get_secret("GROQ_MODEL") or DEFAULT_GROQ_MODELS[0]
         if api_key:
             st.caption("Inference: **Groq (configured)**")
         else:
-            st.caption("Inference: **Demo Mode** (no server key set)")
-
-    st.divider()
-    st.markdown("**Scoring Weights**")
-    for k, w in WEIGHTS.items():
-        st.caption(f"{k.replace('_', ' ').title()}: **{int(w*100)}%**")
+            st.caption("Inference: **Demo Mode**")
+tle()}: **{int(w*100)}%**")
