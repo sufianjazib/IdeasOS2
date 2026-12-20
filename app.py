@@ -81,7 +81,27 @@ with st.sidebar:
     else:
         # Hidden from UI: uses server secret + default model automatically
         api_key = secret_groq
-        active_model = get_secret("GROQ_MODEL") or DEFAULT_GROQ_MODELS[0]
+        import os
+import streamlit as st
+
+DEFAULT_GROQ_MODELS = [
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+]
+
+
+def get_secret(key: str, default: str = "") -> str:
+    try:
+        if key in st.secrets:
+            return str(st.secrets[key]).strip()
+    except Exception:
+        pass
+    return os.getenv(key, default).strip()
+
+
+# ... later in app.py (line 84)
+active_model = get_secret("GROQ_MODEL") or DEFAULT_GROQ_MODELS[0]
+
         if api_key:
             st.caption("Inference: **Groq (configured)**")
         else:
