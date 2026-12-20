@@ -1,3 +1,22 @@
+import json
+import os
+import re
+import time
+...
+def get_bool_secret(key: str, default: bool = False) -> bool:
+    try:
+        if key in st.secrets:
+            val = st.secrets[key]
+            if isinstance(val, bool):
+                return val
+            return str(val).strip().lower() in {"1", "true", "yes", "on"}
+    except Exception:
+        pass
+    env_val = os.getenv(key, "").strip().lower()
+    return env_val in {"1", "true", "yes", "on"} if env_val else default
+
+
+show_admin_controls = get_bool_secret("SHOW_ADMIN_CONTROLS", default=False)
 def get_bool_secret(key: str, default: bool = False) -> bool:
     try:
         if key in st.secrets:
