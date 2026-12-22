@@ -54,17 +54,17 @@ WEIGHTS = {
 }
 
 SAMPLE_IDEAS = [
-    {
-        "title": "VoiceScreen PK",
-        "pitch": "Browser-based 10-minute AI voice screening interview SaaS for high-volume hiring in Pakistan (call centers, retail, engineering grads). Scores English/Urdu communication and technical fit automatically.",
+     {
+        "title": "InvoicePulse AI",
+        "pitch": "Automated accounts-receivable follow-up tool for small B2B service agencies. Reads overdue invoices from QuickBooks or Xero and sends polite, escalating payment reminders via email and WhatsApp.",
     },
     {
-        "title": "TurboGuard Diagnostics",
-        "pitch": "AI-assisted 4-20 mA industrial instrumentation and rotating-equipment fault diagnostic dashboard that helps plant engineers isolate sensor drift vs. actuator failure in seconds.",
+        "title": "SpecCheck Copilots",
+        "pitch": "Browser-based RFP and tender compliance checker that scans 50-page client PDFs against a vendor's capability sheet to flag missing requirements and risky contract clauses in minutes.",
     },
     {
-        "title": "CareerPulse Blog & Toolset",
-        "pitch": "Content + micro-SaaS platform combining career guides, salary calculators, and PSX dividend/compounding trackers aimed at university students and fresh graduates.",
+        "title": "ShelfSense Retail",
+        "pitch": "Lightweight inventory restock predictor for independent pharmacies and mini-marts using simple daily sales CSVs to alert owners before high-margin staples stock out.",
     },
 ]
 
